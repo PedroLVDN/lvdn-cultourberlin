@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LVDN × CultourBerlin — Propuesta de Serie 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0f0f0f;
+    --white: #fafaf8;
+    --yellow: #f5e642;
+    --yellow-dark: #c9bc1a;
+    --gray-light: #f0efe9;
+    --gray-mid: #d4d3cc;
+    --gray-text: #6b6a64;
+    --green: #1a6641;
+    --green-light: #e8f5ee;
+    --red: #c0392b;
+    --red-light: #fdf0ee;
+    --blue-light: #eef3fb;
+    --blue: #1a4db5;
+    --terra: #b85c2a;
+    --terra-light: #faf0ea;
+    --plat: #8a7a5a;
+    --plat-light: #f7f3ec;
+    --silver: #7a7a7a;
+    --silver-light: #f4f4f4;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 48px;
+  }
+
+  /* HEADER */
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 32px;
+    margin-bottom: 48px;
+    padding-bottom: 36px;
+    border-bottom: 1.5px solid var(--black);
+  }
+  .eyebrow {
+    font-size: 10px; font-weight: 500; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gray-text); margin-bottom: 10px;
+  }
+  .brand-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 42px; line-height: 1.05; color: var(--black); margin-bottom: 6px;
+  }
+  .brand-title em { font-style: italic; color: var(--gray-text); }
+  .brand-sub { font-size: 13px; color: var(--gray-text); font-weight: 300; }
+  .header-badge {
+    background: var(--black); border-radius: 4px;
+    padding: 14px 20px; text-align: center; min-width: 150px;
+  }
+  .badge-label {
+    font-size: 9px; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gray-mid); margin-bottom: 4px;
+  }
+  .badge-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px; color: var(--yellow); line-height: 1;
+  }
+  .badge-sub { font-size: 10px; color: var(--gray-mid); margin-top: 3px; }
+
+  /* INTRO */
+  .intro { margin-bottom: 44px; }
+  .intro-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px; line-height: 1.5; color: var(--black);
+    max-width: 680px; border-left: 3px solid var(--yellow); padding-left: 20px;
+  }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-size: 9px; font-weight: 500; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--gray-text);
+    margin-bottom: 16px; padding-bottom: 8px;
+    border-bottom: 0.5px solid var(--gray-mid);
+  }
+
+  /* PROOF */
+  .proof-section { margin-bottom: 44px; }
+  .proof-banner {
+    background: var(--black); border-radius: 6px;
+    padding: 20px 28px; margin-bottom: 12px;
+  }
+  .proof-banner-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 16px; color: var(--white); line-height: 1.5;
+  }
+  .proof-banner-text span { color: var(--yellow); }
+  .proof-stats-row {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1.5px; background: var(--gray-mid);
+    border: 1.5px solid var(--black); border-radius: 6px; overflow: hidden;
+  }
+  .proof-stat-cell { background: var(--white); padding: 14px 16px; }
+  .proof-stat-cell.hi { background: var(--yellow); }
+  .psc-label {
+    font-size: 9px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gray-text); margin-bottom: 4px;
+  }
+  .proof-stat-cell.hi .psc-label { color: #5a5200; }
+  .psc-val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px; color: var(--black); line-height: 1; margin-bottom: 2px;
+  }
+  .psc-note { font-size: 11px; color: var(--gray-text); }
+  .proof-stat-cell.hi .psc-note { color: #5a5200; }
+
+  /* SERIES CONCEPT */
+  .concept-section { margin-bottom: 44px; }
+  .concept-header {
+    background: var(--black); border-radius: 6px 6px 0 0; padding: 22px 28px;
+  }
+  .concept-series-label {
+    font-size: 9px; font-weight: 500; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--gray-mid); margin-bottom: 8px;
+  }
+  .concept-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px; color: var(--white); line-height: 1.2; margin-bottom: 6px;
+  }
+  .concept-title em { color: var(--yellow); font-style: italic; }
+  .concept-tagline { font-size: 13px; color: var(--gray-mid); }
+  .concept-body {
+    border: 1.5px solid var(--black); border-top: none;
+    border-radius: 0 0 6px 6px; padding: 20px 28px;
+  }
+  .concept-desc {
+    font-size: 13.5px; color: var(--black); line-height: 1.7;
+    max-width: 680px; margin-bottom: 20px;
+  }
+  .episodes-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+  }
+  .episode-card {
+    background: var(--gray-light); border-radius: 5px; padding: 12px 10px; text-align: center;
+  }
+  .episode-card.plat-ep { background: var(--black); }
+  .episode-card.gold-ep { background: #1a1a00; }
+  .ep-badge {
+    display: inline-block; font-size: 8px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 2px 6px; border-radius: 2px; margin-bottom: 6px;
+  }
+  .ep-badge.plat { background: var(--plat); color: white; }
+  .ep-badge.gold { background: var(--yellow); color: var(--black); }
+  .ep-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px; color: var(--black); line-height: 1; margin-bottom: 4px;
+  }
+  .episode-card.plat-ep .ep-num,
+  .episode-card.gold-ep .ep-num { color: var(--white); }
+  .ep-label {
+    font-size: 9px; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--gray-text); margin-bottom: 6px;
+  }
+  .episode-card.plat-ep .ep-label,
+  .episode-card.gold-ep .ep-label { color: var(--gray-mid); }
+  .ep-title { font-size: 11px; color: var(--black); line-height: 1.4; }
+  .episode-card.plat-ep .ep-title { color: #ccc; }
+  .episode-card.gold-ep .ep-title { color: var(--yellow); }
+  .ep-sponsor { font-size: 9px; color: var(--gray-text); margin-top: 4px; font-style: italic; }
+  .episode-card.plat-ep .ep-sponsor { color: var(--plat); }
+  .episode-card.gold-ep .ep-sponsor { color: var(--yellow-dark); }
+
+  /* THREE PILLARS */
+  .pillars-section { margin-bottom: 44px; }
+  .pillars-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  }
+  .pillar-card {
+    border: 0.5px solid var(--gray-mid); border-radius: 6px; padding: 18px 18px;
+  }
+  .pillar-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px; color: var(--yellow); line-height: 1; margin-bottom: 8px;
+  }
+  .pillar-title {
+    font-size: 12px; font-weight: 500; color: var(--black);
+    margin-bottom: 8px; line-height: 1.3;
+  }
+  .pillar-desc { font-size: 12px; color: var(--gray-text); line-height: 1.6; }
+  .pillar-highlight {
+    background: var(--green-light); border-left: 3px solid var(--green);
+    border-radius: 3px; padding: 8px 10px; margin-top: 10px;
+    font-size: 11px; color: var(--green); line-height: 1.5; font-weight: 500;
+  }
+
+  /* LEAD MAGNET */
+  .leadmag-section { margin-bottom: 44px; }
+  .leadmag-box {
+    border: 1.5px solid var(--black); border-radius: 6px; overflow: hidden;
+  }
+  .leadmag-header {
+    background: var(--yellow); padding: 16px 22px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .leadmag-icon { font-size: 22px; flex-shrink: 0; }
+  .leadmag-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px; color: var(--black); line-height: 1.2; margin-bottom: 2px;
+  }
+  .leadmag-subtitle { font-size: 11px; color: #5a5200; letter-spacing: 0.04em; }
+  .leadmag-body {
+    padding: 18px 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  }
+  .leadmag-funnel-title {
+    font-size: 9px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--gray-text); margin-bottom: 10px;
+  }
+  .funnel-step { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+  .funnel-num {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--black); color: var(--white);
+    font-size: 9px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .funnel-text { font-size: 12px; color: var(--black); line-height: 1.5; }
+  .funnel-arrow { font-size: 10px; color: var(--gray-mid); margin-left: 30px; margin-bottom: 4px; display: block; }
+  .leadmag-gdpr { background: var(--gray-light); border-radius: 5px; padding: 14px 16px; }
+  .gdpr-title {
+    font-size: 9px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--gray-text); margin-bottom: 8px;
+  }
+  .gdpr-text { font-size: 12px; color: var(--black); line-height: 1.6; }
+  .gdpr-highlight {
+    background: var(--green-light); border-left: 3px solid var(--green);
+    border-radius: 3px; padding: 8px 12px; margin-top: 10px;
+    font-size: 11.5px; color: var(--green); line-height: 1.5;
+  }
+
+  /* SPONSOR TIERS */
+  .tiers-section { margin-bottom: 44px; }
+  .tiers-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+  }
+  .tier-card {
+    border-radius: 6px; padding: 22px 20px; border: 0.5px solid var(--gray-mid);
+  }
+  .tier-card.platinum {
+    background: var(--black); border-color: var(--black);
+  }
+  .tier-card.gold {
+    background: #0f0f0f; border: 2px solid var(--yellow);
+  }
+  .tier-card.silver {
+    background: var(--white);
+  }
+  .tier-medal { font-size: 22px; margin-bottom: 10px; }
+  .tier-name {
+    font-size: 9px; font-weight: 500; letter-spacing: 0.16em;
+    text-transform: uppercase; margin-bottom: 4px;
+  }
+  .tier-card.platinum .tier-name { color: var(--plat); }
+  .tier-card.gold .tier-name { color: var(--yellow-dark); }
+  .tier-card.silver .tier-name { color: var(--silver); }
+  .tier-who {
+    font-size: 11px; margin-bottom: 12px; font-style: italic;
+  }
+  .tier-card.platinum .tier-who { color: var(--gray-mid); }
+  .tier-card.gold .tier-who { color: #888; }
+  .tier-card.silver .tier-who { color: var(--gray-text); }
+  .tier-price {
+    font-family: 'DM Serif Display', serif;
+    font-size: 34px; line-height: 1; margin-bottom: 16px;
+  }
+  .tier-card.platinum .tier-price { color: var(--yellow); }
+  .tier-card.gold .tier-price { color: var(--yellow); }
+  .tier-card.silver .tier-price { color: var(--black); }
+  .tier-item {
+    display: flex; align-items: flex-start; gap: 8px;
+    margin-bottom: 7px; font-size: 12px; line-height: 1.5;
+  }
+  .tier-card.platinum .tier-item { color: #ccc; }
+  .tier-card.gold .tier-item { color: #ccc; }
+  .tier-card.silver .tier-item { color: var(--black); }
+  .tier-dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    margin-top: 7px; flex-shrink: 0;
+  }
+  .tier-card.platinum .tier-dot { background: var(--plat); }
+  .tier-card.gold .tier-dot { background: var(--yellow); }
+  .tier-card.silver .tier-dot { background: var(--gray-mid); }
+  .tier-divider { border: none; border-top: 0.5px solid #2a2a2a; margin: 14px 0; }
+  .tier-card.silver .tier-divider { border-color: var(--gray-mid); }
+  .tier-footer { font-size: 11px; line-height: 1.5; font-style: italic; }
+  .tier-card.platinum .tier-footer { color: var(--gray-mid); }
+  .tier-card.gold .tier-footer { color: #888; }
+  .tier-card.silver .tier-footer { color: var(--gray-text); }
+  .tier-footer strong { font-style: normal; }
+  .tier-card.platinum .tier-footer strong { color: var(--yellow); }
+  .tier-card.gold .tier-footer strong { color: var(--yellow); }
+  .tier-card.silver .tier-footer strong { color: var(--green); }
+
+  /* TOTAL BOX */
+  .total-box {
+    background: var(--gray-light); border-radius: 6px;
+    padding: 18px 24px; margin-top: 14px;
+    display: grid; grid-template-columns: 1fr auto;
+    align-items: center; gap: 20px;
+  }
+  .total-label { font-size: 12px; color: var(--gray-text); line-height: 1.6; }
+  .total-label strong { color: var(--black); }
+  .total-val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px; color: var(--black); text-align: right;
+  }
+  .total-val span { font-size: 13px; color: var(--gray-text); display: block; font-family: 'DM Sans', sans-serif; }
+
+  /* TRACKING */
+  .tracking-box {
+    background: var(--gray-light); border-radius: 6px;
+    padding: 16px 20px; margin-bottom: 44px;
+    display: flex; align-items: center; gap: 20px;
+  }
+  .tracking-icon { font-size: 26px; flex-shrink: 0; }
+  .tracking-text { font-size: 13px; color: var(--black); line-height: 1.6; }
+  .tracking-text strong { font-weight: 500; }
+
+  /* SPONSORS */
+  .sponsors-section { margin-bottom: 44px; }
+  .sponsors-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .sponsor-chip {
+    background: var(--gray-light); border-radius: 4px;
+    padding: 6px 14px; font-size: 12px; font-weight: 500; color: var(--black);
+  }
+
+  /* FOOTER */
+  .footer {
+    border-top: 1.5px solid var(--black); padding-top: 28px;
+    display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px;
+  }
+  .footer-contact-label {
+    font-size: 9px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--gray-text); margin-bottom: 6px;
+  }
+  .footer-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px; color: var(--black); margin-bottom: 2px;
+  }
+  .footer-email { font-size: 13px; color: var(--gray-text); }
+  .footer-cta {
+    background: var(--black); color: var(--white); border-radius: 5px;
+    padding: 12px 24px; font-size: 12px; font-weight: 500;
+    letter-spacing: 0.04em; text-align: center;
+  }
+  .footer-cta-sub { font-size: 10px; color: var(--gray-mid); margin-top: 3px; }
+
+  @media print {
+    body { font-size: 12px; }
+    .page { padding: 40px 36px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <p class="eyebrow">Propuesta de Serie · 2026</p>
+      <h1 class="brand-title">La Vida de Nosotros <em>×</em> CultourBerlin</h1>
+      <p class="brand-sub">La historia de Berlín contada por quienes la viven cada día</p>
+    </div>
+    <div class="header-badge">
+      <p class="badge-label">Prueba de concepto</p>
+      <p class="badge-value">127K</p>
+      <p class="badge-sub">views · episodio piloto</p>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro">
+    <p class="intro-text">CultourBerlin ya tiene los mejores guías de Berlín. LVDN ya tiene la audiencia hispanohablante que planea visitar la ciudad. Esta serie convierte esa combinación en el contenido de viaje más poderoso en español sobre Berlín.</p>
+  </div>
+
+  <!-- PROOF OF CONCEPT -->
+  <div class="proof-section">
+    <p class="section-title">Prueba de concepto — el episodio con CultourBerlin ya ocurrió</p>
+    <div class="proof-banner">
+      <p class="proof-banner-text">Un único Reel del episodio de CultourBerlin en LVDN generó <span>100.878 cuentas únicas alcanzadas</span> — el 93% eran audiencia nueva, no seguidores existentes. Sin inversión publicitaria.</p>
+    </div>
+    <div class="proof-stats-row">
+      <div class="proof-stat-cell">
+        <p class="psc-label">Visualizaciones</p>
+        <p class="psc-val">127K</p>
+        <p class="psc-note">Un solo Reel · cero paid media</p>
+      </div>
+      <div class="proof-stat-cell hi">
+        <p class="psc-label">Guardados</p>
+        <p class="psc-val">1.607</p>
+        <p class="psc-note">Save rate 1.26% · benchmark: 0.1–0.3%</p>
+      </div>
+      <div class="proof-stat-cell">
+        <p class="psc-label">Interacciones</p>
+        <p class="psc-val">6.500</p>
+        <p class="psc-note">Engagement ~5.1% · benchmark: 1–3%</p>
+      </div>
+      <div class="proof-stat-cell">
+        <p class="psc-label">Audiencia nueva</p>
+        <p class="psc-val">93%</p>
+        <p class="psc-note">No seguidores · distribución viral orgánica</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERIES CONCEPT -->
+  <div class="concept-section">
+    <p class="section-title">El concepto — 5 capítulos, 5 voces, una ciudad</p>
+    <div class="concept-header">
+      <p class="concept-series-label">Serie Original LVDN · 2026</p>
+      <h2 class="concept-title">Berlín en Primera Persona</h2>
+      <p class="concept-tagline">La historia de la ciudad contada por sus guías — en español, desde adentro.</p>
+    </div>
+    <div class="concept-body">
+      <p class="concept-desc">
+        Cinco capítulos de larga duración en YouTube. Cada episodio explora un período o capa histórica de Berlín a través de la voz de un guía de CultourBerlin. El formato combina entrevista en estudio con imágenes de apoyo de la ciudad: historia real, narrada por alguien que la cuenta cada día a cientos de visitantes. El contenido se adapta además a podcast para distribución en Spotify.
+      </p>
+      <div class="episodes-grid">
+        <div class="episode-card gold-ep">
+          <span class="ep-badge gold">Gold</span>
+          <p class="ep-num">01</p>
+          <p class="ep-label">Capítulo</p>
+          <p class="ep-title">Berlín bajo el nazismo — la ciudad que perdió su alma</p>
+          <p class="ep-sponsor">Deutschlandmuseum</p>
+        </div>
+        <div class="episode-card plat-ep">
+          <span class="ep-badge plat">Platinum</span>
+          <p class="ep-num">02</p>
+          <p class="ep-label">Capítulo</p>
+          <p class="ep-title">La noche que cayó el Muro</p>
+          <p class="ep-sponsor">CultourBerlin</p>
+        </div>
+        <div class="episode-card gold-ep">
+          <span class="ep-badge gold">Gold</span>
+          <p class="ep-num">03</p>
+          <p class="ep-label">Capítulo</p>
+          <p class="ep-title">La Stasi: vivir bajo vigilancia</p>
+          <p class="ep-sponsor">Spionagemuseum</p>
+        </div>
+        <div class="episode-card">
+          <p class="ep-num">04</p>
+          <p class="ep-label">Capítulo</p>
+          <p class="ep-title">Sachsenhausen: el horror que no debe olvidarse</p>
+          <p class="ep-sponsor" style="color:var(--gray-text);">Silver / abierto</p>
+        </div>
+        <div class="episode-card plat-ep">
+          <span class="ep-badge plat">Platinum</span>
+          <p class="ep-num">05</p>
+          <p class="ep-label">Capítulo</p>
+          <p class="ep-title">La ciudad que se reinventa: el Berlín de hoy</p>
+          <p class="ep-sponsor">CultourBerlin</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THREE PILLARS — why CultourBerlin -->
+  <div class="pillars-section">
+    <p class="section-title">Dos activos que CultourBerlin no puede comprar en ningún otro canal</p>
+    <div class="pillars-grid" style="grid-template-columns: repeat(2, 1fr);">
+      <div class="pillar-card">
+        <p class="pillar-num">01</p>
+        <p class="pillar-title">Leads propios con consentimiento GDPR</p>
+        <p class="pillar-desc">La guía descargable genera entre 240 y 560 emails de viajeros hispanohablantes que planean visitar Berlín — con opt-in explícito para recibir comunicaciones de CultourBerlin.</p>
+        <div class="pillar-highlight">Coste equivalente en Meta Ads: €720–€4.480. Ningún ad manager tiene este segmento disponible.</div>
+      </div>
+      <div class="pillar-card">
+        <p class="pillar-num">02</p>
+        <p class="pillar-title">Brand awareness en el momento de decisión</p>
+        <p class="pillar-desc">La audiencia de LVDN no llega a Berlín y busca un tour. Llega a Berlín habiendo visto 5 episodios con los guías de CultourBerlin. La decisión ya está tomada antes de aterrizar.</p>
+        <div class="pillar-highlight">~1.55M impresiones anuales en Alemania · audiencia hispanohablante verificada por plataforma.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEAD MAGNET -->
+  <div class="leadmag-section">
+    <p class="section-title">Lead magnet — el funnel que convierte audiencia en reservas</p>
+    <div class="leadmag-box">
+      <div class="leadmag-header">
+        <div class="leadmag-icon">📥</div>
+        <div class="leadmag-header-text">
+          <p class="leadmag-title">Berlín en Primera Persona — La guía de los guías</p>
+          <p class="leadmag-subtitle">Guía descargable gratuita · distribuida en todos los episodios de la serie</p>
+        </div>
+      </div>
+      <div class="leadmag-body">
+        <div>
+          <p class="leadmag-funnel-title">Cómo funciona el funnel</p>
+          <div class="funnel-step">
+            <div class="funnel-num">1</div>
+            <p class="funnel-text">El espectador ve un episodio en YouTube, Instagram o Spotify</p>
+          </div>
+          <span class="funnel-arrow">↓</span>
+          <div class="funnel-step">
+            <div class="funnel-num">2</div>
+            <p class="funnel-text">El CTA ofrece la guía gratuita: <em>"Descargá la guía de los guías"</em></p>
+          </div>
+          <span class="funnel-arrow">↓</span>
+          <div class="funnel-step">
+            <div class="funnel-num">3</div>
+            <p class="funnel-text">El usuario deja su email y acepta compartirlo con CultourBerlin (opt-in GDPR)</p>
+          </div>
+          <span class="funnel-arrow">↓</span>
+          <div class="funnel-step">
+            <div class="funnel-num">4</div>
+            <p class="funnel-text">CultourBerlin recibe una lista propia de viajeros hispanohablantes con intención real de visitar Berlín</p>
+          </div>
+        </div>
+        <div class="leadmag-gdpr">
+          <p class="gdpr-title">Cumplimiento GDPR · doble opt-in</p>
+          <p class="gdpr-text">Checkbox explícito de consentimiento para compartir el correo con CultourBerlin. Sin casillas pre-marcadas, con lenguaje claro y enlace a política de privacidad.</p>
+          <p class="gdpr-text" style="margin-top:8px;">Cumplimiento íntegro con el RGPD/GDPR vigente en la UE — leads 100% utilizables para email marketing posterior.</p>
+          <div class="gdpr-highlight">CultourBerlin recibe leads propios, verificados y con consentimiento explícito — no impresiones anónimas. Es el activo de marketing más valioso que existe.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPONSOR TIERS -->
+  <div class="tiers-section">
+    <p class="section-title">Opciones de patrocinio — serie Berlín en Primera Persona</p>
+    <div class="tiers-grid">
+
+      <div class="tier-card platinum">
+        <p class="tier-medal">🥇</p>
+        <p class="tier-name">Platinum Sponsor</p>
+        <p class="tier-who">CultourBerlin</p>
+        <p class="tier-price">€6.000</p>
+        <div class="tier-item"><span class="tier-dot"></span><span>Presencia narrativa en los 5 episodios — guías protagonistas de la serie</span></div>
+        <div class="tier-item"><span class="tier-dot"></span><span>2 episodios protagonistas dedicados (caps. 02 y 05)</span></div>
+        <div class="tier-item"><span class="tier-dot"></span><span>Mid-roll de 30 seg en los 5 episodios de la serie</span></div>
+        <div class="tier-item"><span class="tier-dot"></span><span>CTA primario de reserva en todos los canales durante 4 meses</span></div>
+        <div class="tier-item"><span class="tier-dot"></span><span>Sección principal en la guía descargable (lead magnet)</span></div>
+        <div class="tier-item"><span class="tier-dot"></span><span>Lista de contactos GDPR · emails de viajeros hispanohablantes</span></div>
+        <div class="tier-item"><span class="tier-dot"></span><span>Informe de resultados post-campaña con datos verificados</span></div>
+        <hr class="tier-divider">
+        <p class="tier-footer">Exclusividad de categoría tours en la Temporada 1<br><strong>Producción equivalente en mercado: €15.000–€30.000</strong></p>
+      </div>
+
+      <div class="tier-card gold">
+        <p class="tier-medal">🥈</p>
+        <p class="tier-name">Gold Sponsor</p>
+        <p class="tier-who">Deutschlandmuseum · Spionagemuseum</p>
+        <p class="tier-price">€5.000</p>
+        <div class="tier-item"><span class="tier-dot"></span><span>2 episodios protagonistas temáticamente alineados (caps. 01 y 03)</span></div>
+        <div class="tier-item"><span class="tier-dot"></span><span>Mid-roll de 30 seg en todos los episodios</span></div>
+        <div class="tier-item"><span class="tier-dot"></span><span>CTA secundario en descripción de todos los episodios</span></div>
+        <div class="tier-item"><span class="tier-dot"></span><span>Sección exclusiva en la guía descargable</span></div>
+        <div class="tier-item"><span class="tier-dot"></span><span>Lista de contactos GDPR compartida</span></div>
+        <div class="tier-item"><span class="tier-dot"></span><span>Reel de conversión dedicado por museo</span></div>
+        <div class="tier-item"><span class="tier-dot"></span><span>Informe de resultados post-campaña</span></div>
+        <hr class="tier-divider">
+        <p class="tier-footer">Exclusividad de categoría museos en la Temporada 1<br><strong>~800K–1.2M impresiones estimadas en DE</strong></p>
+      </div>
+
+      <div class="tier-card silver">
+        <p class="tier-medal">🥉</p>
+        <p class="tier-name">Silver Sponsor</p>
+        <p class="tier-who">Categoría abierta</p>
+        <p class="tier-price">€4.000</p>
+        <div class="tier-item"><span class="tier-dot"></span><span>1 episodio protagonista dentro de la serie</span></div>
+        <div class="tier-item"><span class="tier-dot"></span><span>CTA en descripción del episodio protagónico</span></div>
+        <div class="tier-item"><span class="tier-dot"></span><span>Mención como partner en newsletter LVDN</span></div>
+        <div class="tier-item"><span class="tier-dot"></span><span>Inclusión en la guía descargable (lead magnet)</span></div>
+        <div class="tier-item"><span class="tier-dot"></span><span>Informe de resultados del episodio</span></div>
+        <hr class="tier-divider">
+        <p class="tier-footer">Ideal para: Torre de Televisión, Potsdam Sanssouci,<br>experiencias turísticas premium en Berlín.<br>CPM estimado: <strong style="color:var(--green);">~€5 por mil impresiones en DE</strong></p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- TRACKING -->
+  <div class="tracking-box">
+    <div class="tracking-icon">🔗</div>
+    <p class="tracking-text"><strong>Transparencia total en los resultados.</strong> Cada sponsor puede facilitarnos su propio enlace de referido (referral link) para que puedan medir de forma independiente cuántas personas de nuestra comunidad visitaron su web o realizaron una reserva. Sin intermediarios, con datos directamente en su plataforma.</p>
+  </div>
+
+  <!-- PREVIOUS SPONSORS -->
+  <div class="sponsors-section">
+    <p class="section-title">Marcas que ya han confiado en LVDN</p>
+    <div class="sponsors-row">
+      <span class="sponsor-chip">Wundertax</span>
+      <span class="sponsor-chip">Swapfiets</span>
+      <span class="sponsor-chip">Scaling Spaces</span>
+      <span class="sponsor-chip">Sprach Institut</span>
+      <span class="sponsor-chip">ATworld</span>
+      <span class="sponsor-chip">Hertie School</span>
+      <span class="sponsor-chip">ESMT Berlin</span>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div>
+      <p class="footer-contact-label">Contacto</p>
+      <p class="footer-name">Pedro Duarte</p>
+      <p class="footer-email">CEO & Founder · La Vida de Nosotros · pedro.duarte@lavidadenosotros.com</p>
+    </div>
+    <div class="footer-cta">
+      <p>Hablemos esta semana</p>
+      <p class="footer-cta-sub">La serie arranca en Q2 · 2026</p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
